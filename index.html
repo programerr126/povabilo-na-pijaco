@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Povabilo na pijačo</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background-color:#ffe6f0;
+    text-align:center;
+    margin-top:120px;
+    overflow:hidden;
+}
+
+h1{
+    color:#d63384;
+    font-size:42px;
+}
+
+#gumbi{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    margin-top:40px;
+}
+
+button{
+    padding:15px 30px;
+    font-size:22px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+}
+
+#da{
+    background-color:#4CAF50;
+    color:white;
+}
+
+#ne{
+    background-color:#ff4d4d;
+    color:white;
+}
+
+#termini{
+    display:none;
+    margin-top:40px;
+}
+
+.termin{
+    display:block;
+    margin:15px auto;
+    width:400px;
+}
+
+#koncno{
+    display:none;
+    margin-top:50px;
+    font-size:30px;
+    color:#d63384;
+    font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Ali bi šla z mano na pijačo? 😊</h1>
+
+<div id="gumbi">
+    <button id="da">DA ❤️</button>
+    <button id="ne">NE 😜</button>
+</div>
+
+<div id="termini">
+
+    <h2>Super, veseli me, da greva na pijačo! ❤️</h2>
+
+    <button class="termin" onclick="napacenTermin()">
+        Petek 12. 6. ob 21:00 pri meni doma
+    </button>
+
+    <button class="termin" onclick="pravilenTermin()">
+        Petek 12. 6. ob 20:00 pri meni doma
+    </button>
+
+    <button class="termin" onclick="napacenTermin()">
+        Petek 12. 6. ob 22:00 pri meni doma
+    </button>
+
+</div>
+
+<div id="koncno"></div>
+
+<script>
+
+const neButton = document.getElementById("ne");
+
+/* gumb začne bežati šele ko se mu približaš */
+
+function premakniGumb(){
+
+    neButton.style.position = "absolute";
+
+    const maxX = window.innerWidth - 150;
+    const maxY = window.innerHeight - 100;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    neButton.style.left = x + "px";
+    neButton.style.top = y + "px";
+}
+
+neButton.addEventListener("mouseover", premakniGumb);
+
+neButton.addEventListener("click", premakniGumb);
+
+document.getElementById("da").addEventListener("click", function(){
+
+    document.getElementById("gumbi").style.display = "none";
+
+    document.getElementById("termini").style.display = "block";
+
+});
+
+function napacenTermin(){
+
+    alert("Ta termin žal ni več na voljo 😄 Poskusi drugega.");
+
+}
+
+function pravilenTermin(){
+
+    document.getElementById("termini").style.display = "none";
+
+    document.getElementById("koncno").style.display = "block";
+
+    document.getElementById("koncno").innerHTML =
+    "🎉 Se vidimo v petek 12. 6. ob 20:00 pri meni doma! ❤️";
+
+}
+
+</script>
+
+</body>
+</html>
